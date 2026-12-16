@@ -1,0 +1,70 @@
+Tests du 15/12/2026 23:00 sur cli-linux
+
+== DHCP ==
+[ OK ]  IP reçue : 192.168.56.50 (réservation)
+[ OK ]  adresse obtenue par DHCP (bail dynamique)
+[ OK ]  DNS reçu par DHCP : 192.168.56.10
+[ OK ]  domaine reçu par DHCP : glsi.lan
+[ OK ]  aucune route NAT 10.0.2.x
+
+== DNS ==
+[ OK ]  srv.glsi.lan = 192.168.56.10
+[ OK ]  pc-win.glsi.lan = 192.168.56.1
+[ OK ]  cli-linux.glsi.lan = 192.168.56.50
+[ OK ]  inverse 192.168.56.10 -> srv.glsi.lan.
+[ OK ]  inverse 192.168.56.1 -> pc-win.glsi.lan.
+[ OK ]  inverse 192.168.56.50 -> cli-linux.glsi.lan.
+[ OK ]  alias fichiers.glsi.lan -> srv
+[ OK ]  alias bureau.glsi.lan -> srv
+
+== SSH ==
+[ OK ]  SSH par clé vers srv
+[ OK ]  SSH par mot de passe refusé
+
+== Ports ==
+[ OK ]  port 22 ouvert sur srv
+[ OK ]  port 445 ouvert sur srv
+[ OK ]  port 53 ouvert sur srv
+[ OK ]  RDP : bureau.glsi.lan:3389 ouvert
+[ OK ]  noVNC : bureau.glsi.lan:6080 ouvert
+[ OK ]  port 23 fermé sur srv
+[ OK ]  port 139 fermé sur srv
+
+== Configuration Samba (lue sur srv) ==
+[ OK ]  server min protocol = SMB3
+[ OK ]  server signing = required
+[ OK ]  Samba limité aux interfaces (bind interfaces only)
+[ OK ]  [direction] : server smb encrypt = required
+
+== Matrice des droits (YAML lu sur srv : tp/spec/matrice-droits.yaml) ==
+[ OK ]  bouki peut lire projets
+[ OK ]  bouki peut écrire dans projets
+[ OK ]  bouki refusé sur direction
+[ OK ]  toto peut lire projets
+[ OK ]  toto peut écrire dans projets
+[ OK ]  toto refusé sur direction
+[ OK ]  dg peut lire projets
+[ OK ]  dg peut écrire dans projets
+[ OK ]  dg peut lire direction
+[ OK ]  dg peut écrire dans direction
+
+== Dossiers personnels (homes) ==
+[ OK ]  bouki accède à son home
+[ OK ]  bouki refusé sur le home de toto
+[ OK ]  bouki refusé sur le home de dg
+[ OK ]  toto accède à son home
+[ OK ]  toto refusé sur le home de bouki
+[ OK ]  toto refusé sur le home de dg
+[ OK ]  dg accède à son home
+[ OK ]  dg refusé sur le home de bouki
+[ OK ]  dg refusé sur le home de toto
+
+== Accès invité ==
+[ OK ]  invité refusé sur projets
+[ OK ]  invité refusé sur direction
+
+== Chiffrement et protocole ==
+[ OK ]  dg accède à direction avec chiffrement exigé (--client-protection=encrypt)
+[ OK ]  connexion SMB2 refusée par le serveur (SMB3 minimum)
+
+================ Résultat : 49 OK, 0 FAIL ================

@@ -1,0 +1,20 @@
+groups: [glsi, direction]
+
+users:
+  - name: bouki
+    groups: [glsi]
+  - name: toto
+    groups: [glsi]
+  - name: dg
+    groups: [glsi, direction]
+
+shares:
+  projets:
+    path: /srv/samba/projets
+    access:
+      glsi: rw # rw = lecture + écriture, r = lecture seule
+  direction:
+    path: /srv/samba/direction
+    access:
+      direction: rw
+# homes : chaque utilisateur accède uniquement à son dossier personnel

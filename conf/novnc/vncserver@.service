@@ -1,0 +1,16 @@
+[Unit]
+Description=TigerVNC server (display %i)
+After=network-online.target
+
+[Service]
+Type=simple
+User=awapene
+WorkingDirectory=/home/awapene
+ExecStartPre=-/usr/bin/vncserver -kill :%i
+ExecStartPre=-/bin/rm -f /tmp/.X%i-lock /tmp/.X11-unix/X%i
+ExecStart=/usr/bin/vncserver :%i -localhost yes -geometry 1280x720 -fg
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=noVNC (websockify)
+After=network-online.target vncserver@2.service
+Wants=network-online.target
+Requires=vncserver@2.service
+
+[Service]
+ExecStart=/usr/bin/websockify --web=/usr/share/novnc 192.168.56.10:6080 127.0.0.1:5902
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

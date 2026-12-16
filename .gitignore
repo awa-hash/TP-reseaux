@@ -1,0 +1,11 @@
+# Secrets
+*.cred
+*.credentials
+.smbcredentials
+.env
+*.key
+id_*
+!*.pub
+# Fichiers temporaires
+*.swp
+*.bak
